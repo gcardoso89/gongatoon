@@ -21,7 +21,7 @@ import os
 import sys
 
 from filmlib import SOUND_RATE, concat_list, encoder, ffmpeg, film_folder, fit, fresh, has_sound, mix, need, need_ffmpeg, \
-    packets, probe, read_film
+    packets, probe, read_film, video
 
 a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 a.add_argument('folder')
@@ -47,15 +47,21 @@ def samples(frames):
     return round(frames * SOUND_RATE / fps)
 
 
-pictures, sounds, starts, total = [], [], {}, 0
 for x in acts:
+    need(os.path.join(root, x['file']))
+colours = [video(os.path.join(root, x['file']))['colour'] for x in acts]
+# All acts get the colour labels of the first act that has any.
+film_colour = next((c for c in colours if c[1] != 'unknown'), colours[0])
+
+pictures, sounds, starts, total = [], [], {}, 0
+for x, act_colour in zip(acts, colours):
     src = os.path.join(root, x['file'])
-    need(src)
     st = os.stat(src)
-    key = json.dumps([x['file'], st.st_mtime_ns, st.st_size, str(fps), film['width'], film['height'], o.crf, x.get('gain_db', 0)])
+    key = json.dumps([x['file'], st.st_mtime_ns, st.st_size, str(fps), film['width'], film['height'], o.crf, x.get('gain_db', 0),
+                      film_colour])
     base = os.path.join(build, f"{hashlib.sha1(key.encode()).hexdigest()[:16]}")
     if not os.path.exists(base + '.done'):
-        ffmpeg('-i', src, '-map', '0:v:0', '-vf', fit(film['width'], film['height'], fps), '-an', *encoder(o.crf), base + '.mp4')
+        ffmpeg('-i', src, '-map', '0:v:0', '-vf', fit(film['width'], film['height'], fps, act_colour, film_colour), '-an', *encoder(o.crf), base + '.mp4')
         n = len(packets(base + '.mp4'))
         source = ['-i', src, '-map', '0:a:0'] if has_sound(src) else ['-f', 'lavfi', '-i', f'anullsrc=r={SOUND_RATE}:cl=stereo']
         ffmpeg(*source, '-af', f"{SOUND},volume={x.get('gain_db', 0)}dB,apad,atrim=end_sample={samples(n)}", '-c:a', 'pcm_s16le', base + '.wav')

@@ -12,6 +12,7 @@ from fractions import Fraction
 TIMESCALE = 24000
 SOUND_RATE = 48000
 NATURAL_GAIN = 0.9
+MATRICES = ('bt709', 'smpte170m', 'bt470bg')
 MAP_COLUMNS = ['act', 'shot', 'start_frame', 'frames', 'part_of_picture', 'what_happens',
                'clip', 'clip_starts_at_seconds', 'job_id', 'changed_in', 'note']
 
@@ -48,13 +49,25 @@ def probe(path):
     return json.loads(r.stdout)
 
 
+def colour(stream):
+    """The colour labels of a picture: range, matrix, primaries and transfer."""
+    found = [stream.get(k) or 'unknown' for k in ('color_range', 'color_space', 'color_primaries', 'color_transfer')]
+    return ['unknown' if x == 'reserved' else x for x in found]
+
+
+def label(c):
+    """The filter that writes colour labels. Pieces joined without encoding share one header, so
+    with different labels the later pieces would come out garbled."""
+    return 'setparams=range={}:colorspace={}:color_primaries={}:color_trc={}'.format(*c)
+
+
 def video(path):
     """Size, frame rate and codec of the picture."""
     for s in probe(path)['streams']:
         if s['codec_type'] == 'video' and not s.get('disposition', {}).get('attached_pic'):
             return {'width': s['width'], 'height': s['height'], 'codec': s['codec_name'],
                     'pix_fmt': s.get('pix_fmt'), 'fps': Fraction(s['r_frame_rate']),
-                    'average_fps': Fraction(s['avg_frame_rate'])}
+                    'average_fps': Fraction(s['avg_frame_rate']), 'colour': colour(s)}
     sys.exit(f'{path} has no picture')
 
 
@@ -77,10 +90,14 @@ def encoder(crf=16):
             '-flags', '+cgop', '-video_track_timescale', str(TIMESCALE)]
 
 
-def fit(width, height, fps):
-    """Any clip to the film's size and frame rate, filling the picture."""
-    return (f'scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,'
-            f'crop={width}:{height},setsar=1,fps={fps},format=yuv420p,setpts=PTS-STARTPTS')
+def fit(width, height, fps, clip, film):
+    """Any clip to the film's size, frame rate and colours, filling the picture.
+    clip and film are their colour labels."""
+    change = ':out_range=' + ('pc' if film[0] == 'pc' else 'tv')
+    if clip[1] != film[1] and clip[1] in MATRICES and film[1] in MATRICES:
+        change += f':in_color_matrix={clip[1]}:out_color_matrix={film[1]}'
+    return (f'scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos{change},'
+            f'crop={width}:{height},setsar=1,fps={fps},format=yuv420p,{label(film)},setpts=PTS-STARTPTS')
 
 
 def concat_list(path, files):

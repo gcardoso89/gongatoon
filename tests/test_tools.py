@@ -11,7 +11,7 @@ import unittest
 
 SCRIPTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skills', 'film-rules', 'scripts')
 sys.path.insert(0, SCRIPTS)
-from filmlib import MAP_COLUMNS, packets, probe  # noqa: E402
+from filmlib import MAP_COLUMNS, packets, probe, video  # noqa: E402
 
 
 def ff(*a):
@@ -52,9 +52,9 @@ def likeness(a, a0, b, b0, n):
     return min(s)
 
 
-def clip(path, source, frames, fps, tone=None):
+def clip(path, source, frames, fps, tone=None, extra=()):
     snd = ['-f', 'lavfi', '-i', f'sine=f={tone}:r=48000'] if tone else []
-    ff('-f', 'lavfi', '-i', f'{source}=s=320x180:r={fps}', *snd, '-frames:v', frames, '-shortest', '-pix_fmt', 'yuv420p', '-crf', 12, path)
+    ff('-f', 'lavfi', '-i', f'{source}=s=320x180:r={fps}', *snd, '-frames:v', frames, '-shortest', '-pix_fmt', 'yuv420p', '-crf', 12, *extra, path)
 
 
 def level(path, start, freq):
@@ -168,6 +168,26 @@ class Tools(unittest.TestCase):
 
     def test_patch_23_976(self):
         self.patch_at('24000/1001')
+
+    def test_colours(self):
+        """Clips with other colour labels than the film: every frame stays whole."""
+        to709 = 'out_color_matrix=bt709:out_range=tv,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709'
+        f = self.film()
+        clip(f + '/scenes/a1.mp4', 'testsrc2', 100, 24, 400, ['-vf', 'scale=' + to709])
+        clip(f + '/scenes/a2.mp4', 'smptebars', 130, 24)  # labelled as bt470bg
+        out = f + '/final/v1.mp4'
+        tool('join_film.py', f, out)
+        self.assertEqual(video(out)['colour'], ['tv', 'bt709', 'bt709', 'bt709'])
+        self.assertEqual(len(pictures(out)), 230)
+        self.assertGreater(likeness(out, 0, f + '/scenes/a1.mp4', 0, 100), 30)
+        # the second act is converted to the film's colours, so compare it with a converted copy
+        same = self.d + '/same.mp4'
+        clip(same, 'smptebars', 130, 24, None, ['-vf', 'scale=in_color_matrix=bt470bg:' + to709])
+        self.assertGreater(likeness(out, 100, same, 0, 130), 30)
+        clip(self.d + '/new.mp4', 'smptebars', 80, 24)
+        tool('patch_film.py', out, self.d + '/new.mp4', 48, 48, self.d + '/p.mp4')
+        self.assertGreater(likeness(self.d + '/p.mp4', 48, same, 0, 48), 30)
+        self.assertGreater(likeness(self.d + '/p.mp4', 96, out, 96, 134), 33)
 
     def test_patch_refuses(self):
         f = self.film()

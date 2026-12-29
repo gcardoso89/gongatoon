@@ -14,7 +14,7 @@ import os
 import sys
 import tempfile
 
-from filmlib import encoder, ffmpeg, fit, fresh, has_sound, need, need_ffmpeg, packets, video, TIMESCALE
+from filmlib import encoder, ffmpeg, fit, fresh, has_sound, label, need, need_ffmpeg, packets, video, TIMESCALE
 
 a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 a.add_argument('film')
@@ -65,13 +65,14 @@ with tempfile.TemporaryDirectory() as tmp:
         g.append(f'[0:v:0]trim=end_frame={start - a0},setpts=PTS-STARTPTS,setsar=1,fps={fps},format=yuv420p[x]')
         names += '[x]'
     extra = o.filter + ',' if o.filter else ''
-    g.append(f"[1:v:0]{extra}{fit(v['width'], v['height'], fps)},tpad=stop_mode=clone:stop_duration=1,"
+    g.append(f"[1:v:0]{extra}{fit(v['width'], v['height'], fps, c['colour'], v['colour'])},tpad=stop_mode=clone:stop_duration=1,"
              f'trim=end_frame={o.frames},setpts=PTS-STARTPTS[y]')
     names += '[y]'
     if b0 > end:
         g.append(f'[2:v:0]trim=end_frame={b0 - end},setpts=PTS-STARTPTS,setsar=1,fps={fps},format=yuv420p[z]')
         names += '[z]'
-    g.append(f'{names}concat=n={names.count("[")}:v=1[v]')
+    # A piece of one frame counts as 0 seconds long in concat, so number the frames again.
+    g.append(f'{names}concat=n={names.count("[")}:v=1,setpts=N/({fps})/TB,{label(v["colour"])}[v]')
     parts.append(tmp + '/2.mp4')
     ffmpeg('-ss', at(a0, -half), '-i', o.film, '-ss', o.begin, '-i', o.clip, '-ss', at(min(end, total - 1), -half), '-i', o.film,
            '-filter_complex', ';'.join(g), '-map', '[v]', '-frames:v', b0 - a0, '-an', *encoder(), parts[-1])

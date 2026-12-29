@@ -1,7 +1,7 @@
 {
   "name": "animated-movie-maker",
   "displayName": "Animated Movie Maker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make animated short films with AI: story, characters, scenes, music and the finished film, with a budget first, real-life camera rules and safe changes afterwards.",
   "author": { "name": "Animated Movie Maker contributors" },
   "license": "MIT",
