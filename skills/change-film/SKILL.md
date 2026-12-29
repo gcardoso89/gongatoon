@@ -16,7 +16,7 @@ If there is no map, offer to make the map, the log and `AGENTS.md` first. A shot
 
 1. **Find the shot.** Turn the time they give into a frame, find it in the map, look at the film there, and say which shot you mean. If they describe a scene, search the map's descriptions.
 2. **Give the cost** and wait for a yes. Trimming, sound levels and going back to an older clip are usually free.
-3. **Draft only that shot,** with the locked references and the neighbouring shots as the match. All three gates apply, and the `direct-scenes` skill has the method and the checks.
+3. **Draft only that shot,** with the locked references and the neighbouring shots as the match. All four gates apply, the shot follows the vibe card in `AGENTS.md`, and the `direct-scenes` skill has the method and the checks.
 4. **Show it, wait for a yes, then make the full quality** from the same draft.
 5. **Put it in** with `patch_film.py`, at the same start frame and with the same length, in every version of the film. Do the same in the file of its act, so that a later join keeps the change. The rest of the film and its sound stay as they are.
 6. **Compare the new film with the old one** with `check_change.py`. Only the changed shot may differ, plus a short stretch around it if it had to be encoded again. Check the total number of frames, and look at frames before, inside and after.

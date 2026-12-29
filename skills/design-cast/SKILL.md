@@ -8,10 +8,11 @@ license: MIT
 
 **First load the `film-rules` skill of this plugin** (if you can't load it by name, read `../film-rules/SKILL.md`). Agree on a budget before the first picture, and end each batch with the spending report. For places, also read its page on space and camera.
 
-You need an approved story first. If there is none, use the `plan-film` skill.
+You need an approved story and a locked vibe card first. If either is missing, use the `plan-film` skill.
 
 ## Characters
 
+- Take the drawing style, colours and light from the vibe card, and put its line for prompts in every prompt. Don't use storyboard sketches as references.
 - Make one at a time, the lead first. Show 2 or 3 options and lock only on an explicit yes.
 - Write the features in words, from photos if there are any, with the first locked character as the style reference. If a face is wrong, write a new prompt. Editing the old sheet barely changes a face.
 - Ask what matters most about how this person looks: build, smile, hair, glasses. A likeness that is unflattering or off will be rejected, even when it is well drawn.
@@ -23,7 +24,7 @@ You need an approved story first. If there is none, use the `plan-film` skill.
 
 - Lock recurring places the same way. Don't invent furniture in a real room.
 - Write a space map for each one: the four walls, what is on each, every fixed object, and where people sit or stand. Lock it with the picture.
-- Match places to the look of the characters. A reference that looks drawn or photographic drags every later edit that way: render it new, using a good film frame as the style reference.
+- Match places to the vibe card and to the look of the characters. A reference that looks drawn or photographic drags every later edit that way: render it new, using a good film frame as the style reference.
 - Check physical sense: seats face forward, vehicles have a visible driver, stairs lead somewhere.
 
 ## When something is approved

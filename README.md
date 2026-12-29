@@ -7,6 +7,9 @@ You tell the story and approve each step. Claude works as writer, director and p
 ## What it does differently
 
 - **Budget first.** You get a budget before anything is made, and a spending report after every step that costs credits. It shows what each part of the film was given, what it has used, what is left and which planned work is still to do.
+- **One movie vibe.** Sweet, crazy, funny or a fairy-tale musical, with or without talking and singing. You choose it once, and every scene, song and later change follows it.
+- **A quick storyboard sketch, if you want it.** A few rough, very cheap pictures of the key scenes, only to test the flow of the story.
+- **Quiet work.** Claude uses the Higgsfield calls that open no panel where it can, and writes only for decisions, results and problems. A plugin can't hide every tool call, but [some settings help](skills/film-rules/references/quiet-work.md#what-the-person-can-switch-off).
 - **Scenes that make sense.** Every scene gets a map of the room and a camera plan, so the chalkboard isn't behind the students and nobody walks away from the train they want to catch.
 - **One story, not a slide show.** Scenes are directed as continuous videos, and every cut is planned and checked.
 - **Draft cheap, then finish.** You approve a low-cost draft before the full quality is made.
@@ -16,7 +19,7 @@ You tell the story and approve each step. Claude works as writer, director and p
 
 | Skill | Use it to |
 |---|---|
-| `plan-film` | Tell the story, choose key moments and symbols, write the script, plan the budget |
+| `plan-film` | Tell the story, choose key moments, symbols and the movie vibe, sketch a storyboard, write the script, plan the budget |
 | `design-cast` | Design and lock the characters and places |
 | `direct-scenes` | Make and check the scenes |
 | `finish-film` | Add music, sound, titles and a trailer, and join the film |

@@ -8,7 +8,7 @@ license: MIT
 
 **First load the `film-rules` skill of this plugin** (if you can't load it by name, read `../film-rules/SKILL.md`), **and its three pages on space and camera, movement, and continuity.** No scene is prompted without them, also when it is a single test clip.
 
-You need approved characters, places and a script. For a quick single scene, agree on the budget, write a few lines for each of these, and continue.
+You need a locked vibe card, approved characters, places and a script. For a quick single scene, agree on the budget, write a few lines for each of these, and continue.
 
 ## Why this method
 
@@ -39,7 +39,7 @@ Single pictures are still needed, as **references** for faces, places and starti
 
 ## Prompting that works
 
-- Order: references, characters, place, movement, style, timed shots, sound.
+- Order: references, characters, place, movement, style, timed shots, sound. The style is the line for prompts from the vibe card, word for word. Talking, singing and pace follow the card too.
 - Few references: the characters in the scene, the place, the exact still. Attach nobody who is absent, because they will appear.
 - Put each character's sheet and expression sheet first, and repeat the identity card in words.
 - Say where people are, what they do in order, where they look, which side the camera is on, and what must not happen.
@@ -71,7 +71,7 @@ Look at extracted frames, about 8 a second for movement and full size for close-
 - [ ] Forbidden movements, talking and looks at the camera are absent
 - [ ] Allowed words are spelled correctly, and there is no stray text
 - [ ] The emotion reads at once, and its reason was visible
-- [ ] The look matches the acts before and after
+- [ ] The look, voices, humour and pace match the vibe card and the acts before and after
 - [ ] Each cut continues the action, or is a planned change of time or place that the viewer understands at once
 - [ ] The spending report for this step is ready to go with the result
 

@@ -37,9 +37,27 @@ Second copy: <where, or "none yet">. If two copies differ, the higher version in
 7. Update `film-map.csv` and the version in `film.json`, run `python3 tools/make_map.py . --film final/<film>`, and write the log entry.
 8. Report what changed, at what time, and the credits spent and left.
 
+## Movie vibe
+
+<The approved vibe card and its date. Every scene, sound and later change follows it. Only the person can change it.>
+
+| Line | This film |
+|---|---|
+| Vibe in one sentence | |
+| Main feeling, and at most one second one | |
+| Look | |
+| Voices | |
+| Singing | |
+| Music | |
+| Sounds | |
+| Humour | |
+| Pace and camera | |
+| Never | |
+| Line for prompts, copied word for word | |
+
 ## Film rules
 
-<For example: nobody talks. Nobody looks at the camera. Only these words may appear on screen: ...>
+<For example: nobody looks at the camera. Only these words may appear on screen: ...>
 
 ## Locked references
 

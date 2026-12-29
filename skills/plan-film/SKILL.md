@@ -1,6 +1,6 @@
 ---
 name: plan-film
-description: Start a new AI-made animated film, short, sequel or trailer, from the first idea to an approved story, script, storyboard, budget and pilot plan. Use when someone wants to make an animated movie, turn a true story into a film, write a film script or work out what a film would cost.
+description: Start a new AI-made animated film, short, sequel or trailer, from the first idea to an approved story, movie vibe, optional storyboard sketch, script, budget and pilot plan. Use when someone wants to make an animated movie, turn a true story into a film, write a film script or work out what a film would cost.
 license: MIT
 ---
 
@@ -23,10 +23,12 @@ Before any question about the story, look at the folder the person is working in
 
 1. Ask where to save the files, as below. In the same reply, give the budget and invite them to tell the story freely. Once the place is known, create the film folder with `new_film.py`. Then ask the questions that find the missing moments.
 2. Repeat the story back, and propose the key moments and two to four symbols, with the reason for each. How to do this is in [capture the story](references/story.md). Read it before the interview.
-3. Ask for whom it is, by when and how long, and update the budget to match. Agree on the film rules and the title.
-4. Ask which existing characters, places or music return. For a sequel, reuse the locked sheets, check ages and changes, and carry the symbols forward with a new meaning.
-5. Give a short plan with the five phases, the pilot act and the updated budget.
-6. Generate nothing before both the budget and the story are approved.
+3. Ask for the movie vibe: sweet, funny, crazy, a fairy-tale musical, talking or not, singing or not. Lock it in a card, as in [the movie vibe](references/vibe.md). It then applies to every scene.
+4. Ask for whom it is, by when and how long, and update the budget to match. Agree on the film rules and the title.
+5. Ask which existing characters, places or music return. For a sequel, reuse the locked sheets, check ages and changes, and carry the symbols forward with a new meaning.
+6. Give a short plan with the five phases, the pilot act and the updated budget.
+7. Generate nothing before the budget, the story and the vibe are approved.
+8. Once they are, recommend a quick storyboard sketch. It is optional. See "Storyboard sketch".
 
 ### Where do you want to save the files?
 
@@ -42,9 +44,9 @@ If local access isn't possible, for example on a phone, save online, say so, and
 
 | Phase | Result to approve | Skill |
 |---|---|---|
-| 1. Story | Logline, symbols, table of acts, what was invented | this one |
+| 1. Story and vibe | Logline, symbols, table of acts, what was invented, the vibe card. Optional: storyboard sketch | this one |
 | 2. Characters and places | Locked sheets, line-up, places | `design-cast` |
-| 3. Script and storyboard | Scenes in order, cheap sketches | this one |
+| 3. Script | Scenes in order | this one |
 | 4. Plan, budget and pilot | Model choice, real budget, one finished act | this one, then `direct-scenes` and `finish-film` |
 | 5. Production | Each act as a draft, then in full quality, then the joined film | `direct-scenes`, `finish-film` |
 
@@ -54,16 +56,24 @@ Stop for approval after each phase.
 
 1. **Listen first, then find the film inside the story.** The person tells it freely. You ask about what is missing, choose the key moments, and turn their real details into images.
 2. **Direct continuous scenes, then stitch them.** Never animate separate pictures and join them.
-3. **Lock before you animate.** Characters, sizes, places, story order, names and rules are cheap to change as words and pictures, and expensive to change as video.
+3. **Lock before you animate.** The vibe, characters, sizes, places, story order, names and rules are cheap to change as words and pictures, and expensive to change as video.
 4. **Finish one pilot act before starting the others,** with music, sound and the join.
 5. **Draft cheap, approve, then finalise the same draft.**
 6. **Check every face against its approved sheet before showing anything.** Wrong faces are the most frequent complaint.
 
-## Script and storyboard
+## Storyboard sketch (optional)
+
+> ### ⚠️ Only a quick flow test
+> It shows the key scenes and the flow of the story, nothing more. The person should not spend much time on its details. **This note goes at the top of every storyboard you show.**
+
+Recommend it once, after the story and vibe are approved and before the characters are designed. It must be **cheap** (the cheapest model that is good enough, 12 rough pictures at most, one round) and **accurate** (each prompt has the right characters, place, time and action, checked against the story before it is sent). Read [the storyboard sketch](references/storyboard.md) before you offer or make one.
+
+## Script
 
 - Write scenes with time, action, feeling, sound, music, and how each connects to the next.
 - Track each symbol through the scenes, so none disappears or changes meaning by accident.
-- Make a very cheap sketch for each scene and put them on one page that plays in order. The person approves the storyline here.
+- Write every scene inside the vibe card: its humour, its pace, its voices and songs. If there is talking or singing, write the exact words and who says or sings them.
+- Follow the order of the approved storyboard, if there is one. The person approves the storyline here.
 - Read it as someone who knows nothing: is the reason for each reaction visible just before it, and does every object come from somewhere?
 
 ## Plan, budget and pilot

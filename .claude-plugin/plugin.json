@@ -1,8 +1,8 @@
 {
   "name": "animated-movie-maker",
   "displayName": "Animated Movie Maker",
-  "version": "1.1.0",
-  "description": "Make animated short films with AI: story, characters, scenes, music and the finished film, with a budget first, real-life camera rules and safe changes afterwards.",
+  "version": "1.2.0",
+  "description": "Make animated short films with AI: story, movie vibe, characters, scenes, music and the finished film, with a budget first, real-life camera rules and safe changes afterwards.",
   "author": { "name": "Animated Movie Maker contributors" },
   "license": "MIT",
   "keywords": ["animation", "film", "video", "storytelling", "ffmpeg", "higgsfield"]

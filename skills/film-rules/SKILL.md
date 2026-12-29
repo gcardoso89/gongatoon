@@ -1,6 +1,6 @@
 ---
 name: film-rules
-description: Shared rules for every AI-made animated film, covering budget and spending reports, approvals, real-life space, movement, continuity and the film folder. Load it together with any other skill of this plugin, before planning, making, checking or changing any film, scene, picture or clip.
+description: Shared rules for every AI-made animated film, covering budget and spending reports, approvals, one movie vibe, quiet progress updates, real-life space, movement, continuity and the film folder. Load it together with any other skill of this plugin, before planning, making, checking or changing any film, scene, picture or clip.
 license: MIT
 ---
 
@@ -8,13 +8,16 @@ license: MIT
 
 Every other skill in this plugin depends on this one. The rules here apply to every film, short clip, test and single scene, also when the person is in a hurry. They are written only here, so that they can't drift apart.
 
-## Three gates that cannot be skipped
+## Four gates that cannot be skipped
 
 1. **Budget gate.** Give a budget before anything else is made, and generate nothing until the person agrees to it. See "Budget first".
 2. **Real-life gate.** Every scene has a written space map and a camera plan before its first picture. People, furniture, camera angles and every movement must work as they would in a real place. Read [space and camera](references/space-and-camera.md) and [movement](references/movement.md).
 3. **Continuity gate.** Every cut is planned before generating and checked on frames afterwards. A scene with an unexplained jump is a failed scene. Read [continuity](references/continuity.md).
+4. **Vibe gate.** The film has one locked vibe card, and everything made for it follows that card. See "One vibe for the whole film".
 
 **Before you write a prompt for a scene, or judge one, read all three pages.** They hold the tables that the checks use.
+
+A storyboard sketch is the exception: it needs the budget and vibe gates, but no space map, camera plan or cut plan.
 
 If a gate fails, stop and fix it. Never show a failed shot as a finished draft, and never leave the person to discover the fault. If it still fails after two tries, change the shot to something simpler, or tell the person plainly what is wrong and what a further try costs.
 
@@ -75,6 +78,20 @@ For the whole report:
 - If a step cost more than its estimate, say why in one line, and whether the total budget still holds.
 - Warn at 50% and 80% of the limit. If the rest of the film no longer fits, say so at once and offer cheaper choices.
 - Log each report in the film's status file. At the end, give a full summary: credits by act and by type, redos, and credits per finished second.
+
+## One vibe for the whole film
+
+The vibe card in `AGENTS.md` says how the film feels, looks and sounds: look, voices, singing, music, sounds, humour, pace and what never happens. It is made in `plan-film`.
+
+- **No card, no pictures, clips or music.** For a film that has none, fill in the card from the film itself and its rules, show it, and ask for a yes. For a single test clip, one line is enough.
+- **Copy, don't rephrase.** The card's line for prompts goes word for word into every picture and video prompt. The voices, singing and music lines go into every prompt for sound.
+- **Scenes have moods, the film has one vibe.** A sad scene in a funny film is still told in that film's way: same look, same kind of music, same rule on talking.
+- **Check every result against the card,** next to the scenes that are already approved. A scene that is beautiful but belongs to another film is a failed scene.
+- If a request would break the vibe, say so and offer a version that fits. Only the person can change the card. First say which finished work would no longer match and what it costs to redo, then apply the change to the whole film, never to one scene.
+
+## Quiet work, clear updates
+
+Tool calls and their panels are a distraction. Use the calls that open no panel, send work in batches, and write to the person only for a decision, a finished result, a real problem or the start of a long step. Never narrate jobs, ids or waiting. Read [quiet work with Higgsfield](references/quiet-work.md) before the first Higgsfield call.
 
 ## How decisions are made
 

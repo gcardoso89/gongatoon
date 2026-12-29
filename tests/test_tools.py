@@ -211,6 +211,12 @@ class Tools(unittest.TestCase):
         r = tool('remix_sound.py', out, f + '/music/one.mp3', self.d + '/m.flac', self.d + '/q.mp4', ok=False)
         self.assertIn('same length', r.stderr)
 
+    def test_new_film_has_vibe_card(self):
+        f = os.path.join(self.d, 'vibe')
+        tool('new_film.py', f, 'The Paper Boat')
+        with open(os.path.join(f, 'AGENTS.md'), encoding='utf-8') as page:
+            self.assertIn('## Movie vibe', page.read())
+
     def test_new_film_keeps_files(self):
         f = self.film()
         write(f + '/AGENTS.md', 'mine')

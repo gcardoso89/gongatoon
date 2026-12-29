@@ -69,11 +69,11 @@ Characters can work the same way. Look first for nicknames, or for an animal or 
 
 ## Write the brief once
 
-One document: the story in their words, the timeline, cast, places, tone, final image, inside jokes, limits, film rules, audience, occasion, deadline, length, language, budget and public title. Once this exists, don't interview again. Ask only about real gaps.
+One document: the story in their words, the timeline, cast, places, vibe card, final image, inside jokes, limits, film rules, audience, occasion, deadline, length, language, budget and public title. Once this exists, don't interview again. Ask only about real gaps.
 
 **Film rules to settle now:**
 
-- Is there talking, a narrator, or neither? Do mouths move?
+- The vibe card is locked: look, voices, singing, music, humour and pace. See [the movie vibe](vibe.md).
 - Which texts may appear on screen? List the exact words.
 - How does each character move? Name anything forbidden, for example that an animal character must walk upright and never run on four legs.
 - Which clothes, shoes, glasses and bags always or never appear?

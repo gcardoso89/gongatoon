@@ -4,7 +4,7 @@ Create it on day one with `new_film.py` (see [tools](tools.md)).
 
 | Path | Contents |
 |---|---|
-| `AGENTS.md` | Start here: what the film is, where things are, the film rules, locked references, how to make a change |
+| `AGENTS.md` | Start here: what the film is, where things are, the movie vibe, the film rules, locked references, how to make a change |
 | `film.json` | Format, version, order of the acts, music and sound levels. The tools read it |
 | `film-map.csv` | Every shot with its frames and exact file. **Edit this one** |
 | `FILM-MAP.md` | The same as a page to read, written by `make_map.py` |
@@ -13,7 +13,7 @@ Create it on day one with `new_film.py` (see [tools](tools.md)).
 | `scenes/` | The approved clips and the finished video of each act |
 | `characters/`, `places/` | Approved sheets and place pictures only |
 | `music/` | The pieces used, with clear names |
-| `story/` | Brief, script, plan, budget, spending reports and status files |
+| `story/` | Brief, storyboard sketch if there is one, script, plan, budget, spending reports and status files |
 | `tools/` | The scripts needed to join, change and check the film |
 | `older/` | Replaced files, by version number |
 

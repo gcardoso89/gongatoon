@@ -11,6 +11,7 @@ license: MIT
 ## Music and sound
 
 - Claude cannot hear. Measure levels and timing, say that it was not checked by ear, and ask the person to listen.
+- Take instruments, mood, voices and singing from the vibe card, for every piece, the titles and the trailer.
 - Build the music from the story: a theme for each main character that joins when they do. Give each part its own piece. One long score is hard to fit when acts move.
 - Describe the emotional curve with times: upbeat, slowing, quiet, rising, resolving. Offer two versions.
 - Move between moods gradually. Let endings come down in pitch and volume before the next act. This can often be done in the mix at no cost.
