@@ -47,21 +47,22 @@ Every step that spends credits ends with a report in two parts, the step and the
 
 Then show how the film is tracking against its budget. This is an invented example, with a limit of 900 credits:
 
-| Part of the film | Allocated | Spent | Left | Still needed | Planned work |
+| Part of the film | Allocated | Spent | Left | Still needed (estimate) | Planned work |
 |---|---|---|---|---|---|
-| Characters | 90 | 62 | 28 | 24 | Done: 3 character sheets, height line-up. **To do: 2 expression sheets** |
-| Places | 40 | 36 | 4 | 12 | Done: 3 of 4 places. **To do: the lighthouse. Short by 8** |
+| Characters | 90 | 62 | 28 | 20 to 28 | Done: 3 character sheets, height line-up. **To do: 2 expression sheets** |
+| Places | 40 | 36 | 4 | 10 to 14 | Done: 3 of 4 places. **To do: the lighthouse. Short by 6 to 10** |
 | Sketches | 20 | 14 | 6 | 0 | All done |
-| Drafts | 160 | 40 | 120 | 110 | Done: act 1. **To do: acts 2 and 3** |
-| Full quality | 300 | 95 | 205 | 190 | Done: act 1. **To do: acts 2 and 3** |
-| Music and sound | 60 | 0 | 60 | 50 | **To do: score, narrator** |
-| Redos | 80 | 25 | 55 | 50 | Expected for acts 2 and 3 |
+| Drafts | 160 | 40 | 120 | 95 to 120 | Done: act 1. **To do: acts 2 and 3** |
+| Full quality | 300 | 95 | 205 | 170 to 205 | Done: act 1. **To do: acts 2 and 3** |
+| Music and sound | 60 | 0 | 60 | 40 to 55 | **To do: score, narrator** |
+| Redos | 80 | 25 | 55 | 35 to 55 | Expected for acts 2 and 3 |
 | Reserve | 150 | 0 | 150 | 0 | Not touched |
-| **Total** | **900** | **272** | **628** | **436** | **On track, 192 to spare** |
+| **Total** | **900** | **272** | **628** | **370 to 477** | **On track, 151 to 258 to spare** |
 
-End it with one line that says whether the film is on track, which parts are short, and what you suggest. Here: "On track. Places will be 8 over, and I suggest taking that from the reserve."
+End it with one line that says whether the film is on track, which parts are short, and what you suggest. Here: "On track. Places will be 6 to 10 over, and I suggest taking that from the reserve."
 
-- **Left** is allocated minus spent. **Still needed** is the current estimate for the planned work that isn't done. A part is short when it needs more than it has left, even if nothing is overspent yet.
+- **Left** is allocated minus spent. **Still needed** is always an estimate for the planned work that isn't done, so label it and give a range: the low end if the work goes as planned, the high end if it takes longer or costs more. Write 0 when nothing is left to do. Narrow the range as real figures come in.
+- Judge by the high end. The film is on track when the high total fits in what is left. A part is short when even the low end is more than it has left, and may be short when only the high end is. Say so even if nothing is overspent yet.
 - Name the missing pieces. "Characters: done" is wrong while an expression sheet is still to be made. Work counts as done when the person has approved it.
 - Show every part in the budget, also those not started. Count each credit once: redos and failed tries go under redos, not also under their part. The total spent must match "Spent on the film so far".
 - Keep the agreed allocations as they are, so that overspending stays visible. If credits move between parts or work is added, say what moved and why. Passing the total limit needs a new yes.
