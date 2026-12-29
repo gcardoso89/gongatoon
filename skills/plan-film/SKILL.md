@@ -71,6 +71,7 @@ Stop for approval after each phase.
 - Check current models, prices and limits. They change often.
 - Compare two video models on the two hardest shots, usually an embrace and a wide group shot. If the cheaper one is as good on those, use it. This decision has the biggest effect on cost.
 - Budget on finished seconds, including drafts, redos, pictures, music and fixes. Keep about 20% for fixes after the first full viewing.
+- Give each part of the film its own allocation, with a list of its planned work, as in "Budget first" of `film-rules`. Every spending report tracks against it.
 - Make the pilot act completely. Test its sound on headphones and speakers. Write down the exact recipe, then start the other acts.
 
 Reference from December 2026, to be checked again: Kling 4.5 Preview on Higgsfield for multi-shot scenes (480p draft 1 credit a second, 1080p 2.5), Nano Banana Pro for pictures with exact characters, ElevenLabs Music for the score.

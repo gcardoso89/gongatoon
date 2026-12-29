@@ -6,7 +6,7 @@ You tell the story and approve each step. Claude works as writer, director and p
 
 ## What it does differently
 
-- **Budget first.** You get a budget before anything is made, and a small spending report after every step that costs credits.
+- **Budget first.** You get a budget before anything is made, and a spending report after every step that costs credits. It shows what each part of the film was given, what it has used, what is left and which planned work is still to do.
 - **Scenes that make sense.** Every scene gets a map of the room and a camera plan, so the chalkboard isn't behind the students and nobody walks away from the train they want to catch.
 - **One story, not a slide show.** Scenes are directed as continuous videos, and every cut is planned and checked.
 - **Draft cheap, then finish.** You approve a low-cost draft before the full quality is made.

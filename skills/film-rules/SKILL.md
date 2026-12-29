@@ -28,12 +28,13 @@ Give a budget in the first reply to a new film request, before story questions g
 4. Use the real cost, not the plain price. Drafts, redos and fixes usually bring it to at least double the price of one draft plus one final. As a rough guide from December 2026, on Higgsfield with Kling 4.5 Preview: about 7 to 8 credits for each finished second, so 420 to 480 credits a minute, plus the reserve. Adjust for the chosen tool and model.
 5. Say what would make it cheaper: shorter, fewer characters, fewer places, lower resolution.
 6. Ask for a yes and a spending limit. Give money in the person's currency only if you know what they pay per credit.
+7. After the yes, split the limit over the parts in that table, so that each part has its own allocation and they add up to the limit. Under each part, list the planned work with its estimate: for characters, that is every character sheet, every expression sheet and the height line-up. Save this in `story/`. The spending report is measured against it.
 
 Update the budget when the script is approved, and again after the pilot act, with real figures. Before each batch, say what it costs, what has been spent and what is left. Never pass the limit without a new yes.
 
 ### Spending report after every step
 
-Every step that spends credits ends with a small report, in the same message as the result. This covers pictures, drafts, full quality, music, voices, redos and tests, also when the step failed or cost very little.
+Every step that spends credits ends with a report in two parts, the step and the budget by part of the film, in the same message as the result. This covers pictures, drafts, full quality, music, voices, redos and tests, also when the step failed or cost very little.
 
 | Credit report | Credits |
 |---|---|
@@ -43,6 +44,30 @@ Every step that spends credits ends with a small report, in the same message as 
 | Left within the limit | X |
 | Balance in the account | X |
 | Next step, estimated | X |
+
+Then show how the film is tracking against its budget. This is an invented example, with a limit of 900 credits:
+
+| Part of the film | Allocated | Spent | Left | Still needed | Planned work |
+|---|---|---|---|---|---|
+| Characters | 90 | 62 | 28 | 24 | Done: 3 character sheets, height line-up. **To do: 2 expression sheets** |
+| Places | 40 | 36 | 4 | 12 | Done: 3 of 4 places. **To do: the lighthouse. Short by 8** |
+| Sketches | 20 | 14 | 6 | 0 | All done |
+| Drafts | 160 | 40 | 120 | 110 | Done: act 1. **To do: acts 2 and 3** |
+| Full quality | 300 | 95 | 205 | 190 | Done: act 1. **To do: acts 2 and 3** |
+| Music and sound | 60 | 0 | 60 | 50 | **To do: score, narrator** |
+| Redos | 80 | 25 | 55 | 50 | Expected for acts 2 and 3 |
+| Reserve | 150 | 0 | 150 | 0 | Not touched |
+| **Total** | **900** | **272** | **628** | **436** | **On track, 192 to spare** |
+
+End it with one line that says whether the film is on track, which parts are short, and what you suggest. Here: "On track. Places will be 8 over, and I suggest taking that from the reserve."
+
+- **Left** is allocated minus spent. **Still needed** is the current estimate for the planned work that isn't done. A part is short when it needs more than it has left, even if nothing is overspent yet.
+- Name the missing pieces. "Characters: done" is wrong while an expression sheet is still to be made. Work counts as done when the person has approved it.
+- Show every part in the budget, also those not started. Count each credit once: redos and failed tries go under redos, not also under their part. The total spent must match "Spent on the film so far".
+- Keep the agreed allocations as they are, so that overspending stays visible. If credits move between parts or work is added, say what moved and why. Passing the total limit needs a new yes.
+- If a film has no allocations yet, make them from its agreed budget and its logged reports, and say which figures are estimates.
+
+For the whole report:
 
 - Use real figures: read the balance before and after the step, and check them against the prices of the jobs sent. If other work uses the same account, or a figure is estimated, say so.
 - Wait until all jobs of the step have finished or failed, so that refunds are counted. If some are still running, mark the report as provisional.

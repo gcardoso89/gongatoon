@@ -33,7 +33,7 @@ While the film is being made, keep one short status file for each act and one fo
 - Which details are true, and which are inventions
 - The job ids to use, and the ids that are rejected
 - What has been sent, so nothing is paid for twice
-- Credits used out of the limit
+- Credits used out of the limit, and in the film's file the budget by part: allocated, spent, left, and which planned work is done or still to do
 - What is waiting, and for whom
 - The current film order, with old and new act numbers if they changed
 
