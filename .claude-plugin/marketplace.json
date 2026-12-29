@@ -1,0 +1,8 @@
+{
+  "name": "animated-movie-maker",
+  "description": "Skills for making animated short films with AI image and video tools.",
+  "owner": { "name": "Animated Movie Maker contributors" },
+  "plugins": [
+    { "name": "animated-movie-maker", "source": "./", "category": "creative" }
+  ]
+}

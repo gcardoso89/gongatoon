@@ -1,0 +1,69 @@
+# Animated Movie Maker
+
+Skills that help Claude make an animated short film with you, from the first idea to the finished video, and change it later without breaking the rest.
+
+You tell the story and approve each step. Claude works as writer, director and producer, and uses the AI image, video and music tools you connect.
+
+## What it does differently
+
+- **Budget first.** You get a budget before anything is made, and a small spending report after every step that costs credits.
+- **Scenes that make sense.** Every scene gets a map of the room and a camera plan, so the chalkboard isn't behind the students and nobody walks away from the train they want to catch.
+- **One story, not a slide show.** Scenes are directed as continuous videos, and every cut is planned and checked.
+- **Draft cheap, then finish.** You approve a low-cost draft before the full quality is made.
+- **Safe changes.** Each film has a map of its shots and a change log, a bit like git. Swapping one shot leaves every other part of the film as it was.
+
+## The skills
+
+| Skill | Use it to |
+|---|---|
+| `plan-film` | Tell the story, choose key moments and symbols, write the script, plan the budget |
+| `design-cast` | Design and lock the characters and places |
+| `direct-scenes` | Make and check the scenes |
+| `finish-film` | Add music, sound, titles and a trailer, and join the film |
+| `change-film` | Change one detail in an existing film |
+| `film-rules` | The shared rules. The other skills load it by themselves |
+
+## Install
+
+**Claude on the web or in the desktop app:** open **Customize > Plugins**, select **Add > Add marketplace**, enter `gcardoso89/animated-movie-maker`, and add the plugin.
+
+**Claude Code:**
+
+```
+/plugin marketplace add gcardoso89/animated-movie-maker
+/plugin install animated-movie-maker@animated-movie-maker
+```
+
+**From a ZIP:** download this repository as a ZIP, then use **Customize > Plugins > Add > Upload plugin**.
+
+Then say, for example: *"I want to make a two-minute animated film about the baker on my street."*
+
+## What you need
+
+- **An AI image and video tool** connected to Claude. The method was developed with [Higgsfield](https://higgsfield.ai), and its rules are not tied to one tool. These tools charge for what you make. A film can cost a lot of credits, so agree on a limit.
+- **Python 3.9+ and [ffmpeg](https://ffmpeg.org) 5.1+** for joining and changing films. The tools use nothing else.
+- **A folder** for the film, ideally on your own computer.
+
+Prices and model names in the skills are from December 2026 and marked as such. Claude is told to check them again.
+
+## The film tools
+
+Seven small Python scripts in [`skills/film-rules/scripts`](skills/film-rules/scripts). They also work without Claude. See [how to use them](skills/film-rules/references/tools.md).
+
+## Good to know
+
+- Claude can't hear. It measures sound, and you have to listen.
+- AI video still makes mistakes. The checks find many of them, not all.
+- If your film shows real people, ask them, and check what your video tool does with uploaded photos. The skills treat every film as private until you say otherwise.
+
+## Contributing
+
+Problems and ideas are welcome as issues. Rules that apply to the whole film belong in `film-rules`, written once. Please use made-up examples, never details of a real film or person. Run the tests with:
+
+```
+python3 -m unittest discover tests
+```
+
+## Licence
+
+[MIT](LICENSE). This is an independent project, not made or endorsed by Anthropic or Higgsfield.
