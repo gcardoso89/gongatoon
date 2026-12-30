@@ -64,15 +64,17 @@
     img.src = info.src;
   }
 
+  // The buttons are icons: data-on picks the drawing, and the label says what a press does.
+  const icon = (b, on, label) => { b.dataset.on = on; b.title = label; b.setAttribute('aria-label', label); };
   const sync = () => {
-    pause.textContent = paused ? 'Play' : 'Pause';
-    video.muted = !loud; sound.textContent = loud ? 'Mute' : 'Turn on sound';
+    icon(pause, !paused, paused ? 'Play' : 'Pause');
+    video.muted = !loud; icon(sound, loud, loud ? 'Mute' : 'Turn on sound');
     if (reel.on) roll();
     else if (!current || window.FRAMES) return;
     else if (paused || !visible) video.pause();
     else video.play().catch(e => { // the browser wants a tap first, for example in low power mode
       if (e.name !== 'NotAllowedError') return;
-      if (loud) { loud = false; sync(); } else { paused = true; pause.textContent = 'Play'; }
+      if (loud) { loud = false; sync(); } else { paused = true; icon(pause, false, 'Play'); }
     });
   };
   const endFlip = () => { cancelAnimationFrame(raf); canvas.hidden = true; };

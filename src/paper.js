@@ -111,9 +111,10 @@
       return loose(i, t);
     },
     (i, t) => { // the scenes: one long strip of film
-      const M = 54, n = (((i % M) + t * 0.55) % M + M) % M, u = n / M, a = u * TAU * 2.2, rad = 2.3 - Math.floor(i / M) * 0.01;
-      const edge = smooth(clamp(Math.min(u, 1 - u) * 12)), rise = 5 / (TAU * 2.2) + Math.cos(a + 0.6) * 0.3;
-      return [Math.sin(a) * rad, (u - 0.5) * 5 + Math.sin(a + 0.6) * 0.3, Math.cos(a) * rad - 0.6, 0.59 * edge + 0.001, euler(0, a, Math.atan2(rise, 2.3)), ((i % M) >> 1) * 3 % 16, 2, 0, -0.09];
+      // three turns; both ends sit at the back, so every picture is full size all the way across the front
+      const M = 26, n = (((i % M) + t * 0.3) % M + M) % M, u = n / M, a = (u - 0.5) * TAU * 3, rad = 2.4 - Math.floor(i / M) * 0.003;
+      const edge = smooth(clamp(Math.min(n, M - n) / 0.9)), rise = 4.8 / (TAU * 3);
+      return [Math.sin(a) * rad, (u - 0.5) * 4.8, Math.cos(a) * rad - 0.6, 1.72 * edge + 0.001, euler(0, a, Math.atan2(rise, 2.4)), (i % M) * 3 % 16, 2, 0, -0.36];
     },
     (i, t) => { // the finished film: every sheet is a piece of one picture
       const c = i % SIDE, r = Math.floor(i / SIDE), w = 6 / SIDE;
