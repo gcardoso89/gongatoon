@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/gongatoon-logo.png" alt="Gongatoon" width="600"></p>
+
 # Gongatoon
 
 Skills that help Claude make an animated short film with you, from the first idea to the finished video, and change it later without breaking the rest.
