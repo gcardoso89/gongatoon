@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gongatoon: make an animated film with Claude</title>
+<meta name="description" content="A free, open source plugin that helps Claude make an animated short film with you, from the first idea to the finished video, with a budget first.">
+<meta name="theme-color" content="#f2c16c">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<a class="skip" href="#install">Skip to install</a>
+<header class="top">
+  <a class="name" href="#top"><img src="assets/logo.svg" width="5820" height="1524" alt="Gongatoon"></a>
+  <nav aria-label="Main">
+    <a class="wide" href="#steps">Steps</a>
+    <a class="wide" href="#characters">Characters</a>
+    <a class="wide" href="#films">Films</a>
+    <a href="#install">Install</a>
+    <a class="wide" href="#changelog">Changelog</a>
+    <a href="https://github.com/gcardoso89/gongatoon">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="reel" id="reel">
+  <div class="backdrop"><canvas id="paper" aria-hidden="true"></canvas></div>
+
+  <section class="scene hero" data-bg="#f2c16c">
+    <div class="copy">
+      <h1>Make an animated film with Claude.</h1>
+      <p>You tell the story, and choose every character and place. This free plugin guides Claude through the script, the scenes and the music, and shows you a budget before anything is made.</p>
+      <p class="go"><a class="button" href="#install">Install the plugin</a><a class="quiet more" href="#films">Watch the clips</a></p>
+    </div>
+  </section>
+
+  <section class="scene" id="steps" data-bg="#f2c16c">
+    <div class="copy">
+      <h2>Tell it your story</h2>
+      <p>A true story, a joke, a gift for someone. Claude asks about the key moments, helps you choose one vibe for the whole film, and works out what it would cost. You agree a spending limit, then it writes the script.</p>
+      <p class="skill">Skill: <code>plan-film</code></p>
+    </div>
+  </section>
+
+  <section class="scene" data-bg="#f1775e">
+    <div class="copy">
+      <h2>Sketch it first, if you like</h2>
+      <p>A few rough, very cheap pictures of the key scenes show whether the story flows. Moving a scene is easy while it is still a pencil sketch.</p>
+      <p class="skill">Skill: <code>plan-film</code></p>
+    </div>
+  </section>
+
+  <section class="scene" id="characters" data-bg="#fbf0dd">
+    <div class="copy">
+      <h2>You choose every character</h2>
+      <p>Claude shows you two or three versions of each one. Softer fur? Different glasses? Say so, and it draws them again. Nobody joins the film until you say yes.</p>
+      <p class="skill">Skill: <code>design-cast</code></p>
+    </div>
+  </section>
+
+  <section class="scene" data-bg="#54b6c0">
+    <div class="copy">
+      <h2>Then build them up</h2>
+      <p>Your choice becomes a full character sheet: front, back, a close-up and a set of expressions, down to the ears. Everyone also joins a line-up with their real heights. Every shot is made from these sheets, so the same face keeps coming back.</p>
+      <p class="skill">Skill: <code>design-cast</code></p>
+    </div>
+  </section>
+
+  <section class="scene" data-bg="#f2c16c">
+    <div class="copy">
+      <h2>You choose the places too</h2>
+      <p>Rooms work the same way: ask for changes until one feels right, then say yes. Claude keeps a map of what stands where, so the bed and the balcony don't move between shots.</p>
+      <p class="skill">Skill: <code>design-cast</code></p>
+    </div>
+  </section>
+
+  <section class="scene" data-bg="#2e6cb1" data-night>
+    <div class="copy">
+      <h2>Direct the scenes</h2>
+      <p>Scenes are made as continuous video, with a camera plan and every cut planned. You watch a low-cost draft first. Only the drafts you approve are made in full quality.</p>
+      <p class="skill">Skill: <code>direct-scenes</code></p>
+    </div>
+  </section>
+
+  <section class="scene" data-bg="#16355a" data-night>
+    <div class="copy">
+      <h2>Bring it together</h2>
+      <p>Music, sound mix, titles and a thumbnail, then all the acts joined into one film. A trailer too, if you want one.</p>
+      <p class="skill">Skill: <code>finish-film</code></p>
+    </div>
+  </section>
+
+  <section class="scene" data-bg="#16355a" data-night>
+    <div class="copy">
+      <h2>Change one shot, keep the rest</h2>
+      <p>Each film has a map of its shots and a change log. When something bothers you a week later, Claude swaps that shot and checks frame by frame that the rest of the film stayed as it was.</p>
+      <p class="skill">Skill: <code>change-film</code></p>
+    </div>
+  </section>
+
+  <nav class="tourbar" id="tourbar" aria-label="Walk through the steps" hidden>
+    <button id="motion" type="button" class="plain" hidden>Turn on animation</button>
+    <button id="back" type="button" class="plain">Back</button>
+    <span id="count" aria-live="polite"></span>
+    <button id="next" type="button" class="button">Start</button>
+  </nav>
+</div>
+
+<section class="films" id="films">
+  <div class="wrap">
+    <h2>Real films, made this way</h2>
+    <p class="lead">Short clips from two films and a trailer. Pick one to play it with sound.</p>
+
+    <div class="cinema">
+      <div class="stage" id="stage">
+        <video id="screen" muted loop playsinline preload="none" poster="assets/clips/eve-title.jpg" aria-label="Film clip"></video>
+        <canvas id="frames" aria-hidden="true" hidden></canvas>
+        <canvas id="flip" aria-hidden="true" hidden></canvas>
+        <div class="controls"><button id="sound" type="button">Turn on sound</button><button id="pause" type="button">Pause</button></div>
+      </div>
+
+      <div class="programme">
+        <article class="film" data-film>
+          <h3>Our Christmas Eve</h3>
+          <p class="facts">4 min 48 s, 11 acts</p>
+          <p>Made with the plugin. It has one vibe, a string of film parodies, and one Christmas tune that changes with every scene. When the music was wrong in one moment, only those 11 seconds were changed.</p>
+          <p><a class="watch" href="https://youtu.be/zbC_oJQRrx8" target="_blank" rel="noopener">Watch the whole film on YouTube</a></p>
+          <div class="thumbs">
+            <button type="button" data-clip="assets/clips/eve-title.mp4"><img src="assets/clips/eve-title.jpg" width="1280" height="720" alt="A car has crashed through the film title, which now reads Our chaotic Christmas Eve"></button>
+            <button type="button" data-clip="assets/clips/eve-pot.mp4"><img src="assets/clips/eve-pot.jpg" width="1280" height="720" alt="Flames burst from a cooking pot in the middle of a party"></button>
+            <button type="button" data-clip="assets/clips/eve-samurai.mp4"><img src="assets/clips/eve-samurai.jpg" width="1280" height="720" alt="A man in a Santa hat fights like a samurai with two spatulas"></button>
+            <button type="button" data-clip="assets/clips/eve-cat.mp4"><img src="assets/clips/eve-cat.jpg" width="1280" height="720" alt="A calico cat reaches a paw towards a jug on the edge of a shelf"></button>
+          </div>
+        </article>
+
+        <article class="film" data-film>
+          <h3>Gonny and Jojo, part 1</h3>
+          <p class="facts">14 min 21 s, 13 acts</p>
+          <p>The long one, and where the method comes from. The rules for budgets, locked characters and planned cuts were worked out while making it, then became this plugin.</p>
+          <div class="thumbs">
+            <button type="button" data-clip="assets/clips/gj-crab.mp4"><img src="assets/clips/gj-crab.jpg" width="1280" height="720" alt="A kangaroo and a koala laugh in the sea, with a crab on the koala's head"></button>
+            <button type="button" data-clip="assets/clips/gj-birds.mp4"><img src="assets/clips/gj-birds.jpg" width="1280" height="720" alt="A wall of paper bursts into paper birds"></button>
+            <button type="button" data-clip="assets/clips/gj-ears.mp4"><img src="assets/clips/gj-ears.jpg" width="1280" height="720" alt="A kangaroo holds a baby while his ears grow longer"></button>
+            <button type="button" data-clip="assets/clips/gj-suitcase.mp4"><img src="assets/clips/gj-suitcase.jpg" width="1280" height="720" alt="Gonny's dad sits on a suitcase at the airport while the family laughs"></button>
+          </div>
+        </article>
+
+        <article class="film" data-film>
+          <h3>Gonny and Jojo, part 2 trailer</h3>
+          <p class="facts">1 min 58 s</p>
+          <p>The families come to visit, and so does a very polite spider. The same locked characters came back for a new story.</p>
+          <div class="thumbs">
+            <button type="button" data-clip="assets/clips/p2-hat.mp4"><img src="assets/clips/p2-hat.jpg" width="1280" height="720" alt="A spider peeks over the hat of Gonny's surprised dad"></button>
+            <button type="button" data-clip="assets/clips/p2-arrival.mp4"><img src="assets/clips/p2-arrival.jpg" width="1280" height="720" alt="Two families arrive at the airport with a tower of suitcases"></button>
+            <button type="button" data-clip="assets/clips/p2-sorry.mp4"><img src="assets/clips/p2-sorry.jpg" width="1280" height="720" alt="Gonny's dad hugs the spider under purple trees"></button>
+            <button type="button" data-clip="assets/clips/p2-night.mp4"><img src="assets/clips/p2-night.jpg" width="1280" height="720" alt="Everyone sleeps on the living room floor while the spider tidies up"></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="budget" id="budget">
+  <div class="wrap split">
+    <div>
+      <h2>You always know what it costs</h2>
+      <p>The plugin is free. The AI video tool you connect charges credits, and a film can use a lot of them. So nothing is made until you agree a limit.</p>
+      <p>After every step that spends credits, you see what each part of the film was given, what it has used and what is still to do. Claude warns you at 50% and 80% of the limit, and never passes it without a new yes.</p>
+    </div>
+    <figure>
+      <div class="scroll" tabindex="0" role="region" aria-label="Example spending report">
+      <table>
+        <thead><tr><th scope="col">Part of the film</th><th scope="col">Allocated</th><th scope="col">Spent</th><th scope="col">Left</th><th scope="col">Still needed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Characters</th><td>90</td><td>62</td><td>28</td><td>20 to 28</td></tr>
+          <tr class="short"><th scope="row">Places</th><td>40</td><td>36</td><td>4</td><td>10 to 14</td></tr>
+          <tr><th scope="row">Sketches</th><td>20</td><td>14</td><td>6</td><td>0</td></tr>
+          <tr><th scope="row">Drafts</th><td>160</td><td>40</td><td>120</td><td>95 to 120</td></tr>
+          <tr><th scope="row">Full quality</th><td>300</td><td>95</td><td>205</td><td>170 to 205</td></tr>
+          <tr><th scope="row">Music and sound</th><td>60</td><td>0</td><td>60</td><td>40 to 55</td></tr>
+          <tr><th scope="row">Redos</th><td>80</td><td>25</td><td>55</td><td>35 to 55</td></tr>
+          <tr><th scope="row">Reserve</th><td>150</td><td>0</td><td>150</td><td>0</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>900</td><td>272</td><td>628</td><td>370 to 477</td></tr></tfoot>
+      </table>
+      </div>
+      <figcaption>An invented example, in credits. "On track. Places will be 6 to 10 over, and I suggest taking that from the reserve."</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>Quick setup</h2>
+    <div class="ways">
+      <div>
+        <h3>Claude on the web or desktop</h3>
+        <ol>
+          <li>Open <b>Customize</b>, then <b>Plugins</b>.</li>
+          <li>Select <b>Add</b>, then <b>Add marketplace</b>.</li>
+          <li>Enter this name and add the plugin:</li>
+        </ol>
+        <div class="copyline"><code>gcardoso89/gongatoon</code><button type="button" data-copy>Copy</button></div>
+      </div>
+      <div>
+        <h3>Claude Code</h3>
+        <p>Run these two commands, one after the other:</p>
+        <div class="copyline"><code>/plugin marketplace add gcardoso89/gongatoon</code><button type="button" data-copy>Copy</button></div>
+        <div class="copyline"><code>/plugin install gongatoon@gongatoon</code><button type="button" data-copy>Copy</button></div>
+      </div>
+    </div>
+    <p class="former">Had it as Animated Movie Maker? Remove the old marketplace, <code>animated-movie-maker</code>, then add this one.</p>
+    <div class="first">
+      <h3>Then say what you want to make</h3>
+      <div class="copyline big"><code>I want to make a two-minute animated film about the baker on my street.</code><button type="button" data-copy>Copy</button></div>
+    </div>
+    <div class="needs">
+      <div>
+        <h3>What you need</h3>
+        <ul>
+          <li>An AI image and video tool connected to Claude. The method was developed with <a href="https://higgsfield.ai">Higgsfield</a>, and its rules are not tied to one tool.</li>
+          <li>Python 3.9 or newer and <a href="https://ffmpeg.org">ffmpeg</a> 5.1 or newer, to join and change films.</li>
+          <li>A folder for the film, ideally on your own computer.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Good to know</h3>
+        <ul>
+          <li>Claude can't hear. It measures the sound, and you do the listening.</li>
+          <li>AI video still makes mistakes. The checks find many of them, not all.</li>
+          <li>If your film shows real people, ask them first. Every film is treated as private until you say otherwise.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="log" id="changelog">
+  <div class="wrap">
+    <h2>Changelog</h2>
+    <p class="lead">The current version is 2.0.0.</p>
+    <ol class="releases">
+<li class="release"><h3>2.0.0</h3><time datetime="2026-12-30">30 December 2026</time><ul><li>New name: Animated Movie Maker is now Gongatoon. The skills work the same way.</li><li>If you have the old one, remove its marketplace, <code>animated-movie-maker</code>, and install again.</li></ul></li>
+<li class="release"><h3>1.2.0</h3><time datetime="2026-12-29">29 December 2026</time><ul><li>One movie vibe, chosen once and locked, that every scene, song and later change follows.</li><li>An optional storyboard sketch: a few rough, very cheap pictures to test the flow of the story.</li><li>Quieter work with Higgsfield, with messages only for decisions, results and problems.</li></ul></li>
+<li class="release"><h3>1.1.0</h3><time datetime="2026-12-29">29 December 2026</time><ul><li>The spending report tracks the budget by part of the film: allocated, spent, left and still needed.</li><li>Credits still needed are shown as a range, not one exact number.</li></ul></li>
+<li class="release"><h3>1.0.1</h3><time datetime="2026-12-29">29 December 2026</time><ul><li>Swapping a shot or joining acts no longer garbles the picture when clips have different colour labels.</li><li>Swapping a single frame no longer loses a frame.</li></ul></li>
+<li class="release"><h3>1.0.0</h3><time datetime="2026-12-29">29 December 2026</time><ul><li>First release: six skills that take a film from the idea to the finished video, and tools to join and change it.</li></ul></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Free and open source under the <a href="https://github.com/gcardoso89/gongatoon/blob/main/LICENSE">MIT licence</a>. Found a problem or have an idea? <a href="https://github.com/gcardoso89/gongatoon/issues">Open an issue</a>.</p>
+    <p>An independent project, not made or endorsed by Anthropic or Higgsfield.</p>
+  </div>
+</footer>
+<img id="stills" src="assets/stills.jpg" alt="" hidden>
+<img id="finished" src="assets/finished.jpg" alt="" hidden>
+<img id="casting" src="assets/casting.jpg" alt="" hidden>
+<script src="src/paper.js" defer></script>
+<script src="src/films.js" defer></script>
+</body>
+</html>
