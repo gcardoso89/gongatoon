@@ -1,6 +1,6 @@
 ---
 name: plan-film
-description: Start a new AI-made animated film, short, sequel or trailer, from the first idea to an approved story, movie vibe, optional storyboard sketch, script, budget and pilot plan. Use when someone wants to make an animated movie, turn a true story into a film, write a film script or work out what a film would cost.
+description: Start a new AI-made animated film, short, sequel or trailer, from the first idea to an approved story, movie vibe, character looks, optional storyboard sketch, script, budget and pilot plan. Use when someone wants to make an animated movie, turn a true story into a film, write a film script or work out what a film would cost.
 license: MIT
 ---
 
@@ -26,9 +26,11 @@ Before any question about the story, look at the folder the person is working in
 3. Ask for the movie vibe: sweet, funny, crazy, a fairy-tale musical, talking or not, singing or not. Lock it in a card, as in [the movie vibe](references/vibe.md). It then applies to every scene.
 4. Ask for whom it is, by when and how long, and update the budget to match. Agree on the film rules and the title.
 5. Ask which existing characters, places or music return. For a sequel, reuse the locked sheets, check ages and changes, and carry the symbols forward with a new meaning.
-6. Give a short plan with the five phases, the pilot act and the updated budget.
+6. Give a short plan with the seven phases, the pilot act and the updated budget.
 7. Generate nothing before the budget, the story and the vibe are approved.
-8. Once they are, recommend a quick storyboard sketch. It is optional. See "Storyboard sketch".
+8. Once they are, choose the characters: one simple look for each main character. See "Choose the characters".
+9. Then recommend a quick storyboard sketch with those looks. It is optional. See "Storyboard sketch".
+10. Build the full characters only after that, whether the sketch was made or skipped.
 
 ### Where do you want to save the files?
 
@@ -40,15 +42,17 @@ This is the first question for a new film. Offer:
 
 If local access isn't possible, for example on a phone, save online, say so, and copy everything to the computer later. A temporary work folder of the session is never the only copy. Suggest a second copy somewhere else for a film that matters.
 
-## The five phases
+## The seven phases
 
 | Phase | Result to approve | Skill |
 |---|---|---|
-| 1. Story and vibe | Logline, symbols, table of acts, what was invented, the vibe card. Optional: storyboard sketch | this one |
-| 2. Characters and places | Locked sheets, line-up, places | `design-cast` |
-| 3. Script | Scenes in order | this one |
-| 4. Plan, budget and pilot | Model choice, real budget, one finished act | this one, then `direct-scenes` and `finish-film` |
-| 5. Production | Each act as a draft, then in full quality, then the joined film | `direct-scenes`, `finish-film` |
+| 1. Story and vibe | Logline, symbols, table of acts, what was invented, the vibe card | this one |
+| 2. Choose the characters | One simple look for each main character | `design-cast`, part 1 |
+| 3. Storyboard sketch (optional) | The key scenes in order, with those looks | this one |
+| 4. Build the characters and places | Locked sheets, expression sheets, line-up, places | `design-cast`, part 2 |
+| 5. Script | Scenes in order | this one |
+| 6. Plan, budget and pilot | Model choice, real budget, one finished act | this one, then `direct-scenes` and `finish-film` |
+| 7. Production | Each act as a draft, then in full quality, then the joined film | `direct-scenes`, `finish-film` |
 
 Stop for approval after each phase.
 
@@ -61,12 +65,16 @@ Stop for approval after each phase.
 5. **Draft cheap, approve, then finalise the same draft.**
 6. **Check every face against its approved sheet before showing anything.** Wrong faces are the most frequent complaint.
 
+## Choose the characters
+
+After the story and vibe are approved, and before any sketch, settle one simple look for each main character. It takes about one cheap picture each, so the right characters show up in every sketch and nobody pays for detailed sheets of a character that the story may still lose. Give the cost and get a yes first. How to do it is in part 1 of `design-cast`.
+
 ## Storyboard sketch (optional)
 
 > ### ⚠️ Only a quick flow test
 > It shows the key scenes and the flow of the story, nothing more. The person should not spend much time on its details. **This note goes at the top of every storyboard you show.**
 
-Recommend it once, after the story and vibe are approved and before the characters are designed. It must be **cheap** (the cheapest model that is good enough, 12 rough pictures at most, one round) and **accurate** (each prompt has the right characters, place, time and action, checked against the story before it is sent). Read [the storyboard sketch](references/storyboard.md) before you offer or make one.
+Recommend it once, after the characters are chosen and before they are built. If the person skips it, go straight to building them from the chosen looks. It must be **cheap** (the cheapest model that is good enough, 12 rough pictures at most, one round) and **accurate** (each prompt has the right characters with their chosen looks, place, time and action, checked against the story before it is sent). Read [the storyboard sketch](references/storyboard.md) before you offer or make one.
 
 ## Script
 

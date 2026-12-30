@@ -13,7 +13,7 @@ Create it on day one with `new_film.py` (see [tools](tools.md)).
 | `scenes/` | The approved clips and the finished video of each act |
 | `characters/`, `places/` | Approved sheets and place pictures only |
 | `music/` | The pieces used, with clear names |
-| `story/` | Brief, storyboard sketch if there is one, script, plan, budget, spending reports and status files |
+| `story/` | Brief, chosen character looks in `looks/`, storyboard sketch if there is one, script, plan, budget, spending reports and status files |
 | `tools/` | The scripts needed to join, change and check the film |
 | `older/` | Replaced files, by version number |
 

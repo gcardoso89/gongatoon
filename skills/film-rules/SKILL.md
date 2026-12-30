@@ -17,7 +17,9 @@ Every other skill in this plugin depends on this one. The rules here apply to ev
 
 **Before you write a prompt for a scene, or judge one, read all three pages.** They hold the tables that the checks use.
 
-A storyboard sketch is the exception: it needs the budget and vibe gates, but no space map, camera plan or cut plan.
+The simple character looks and the storyboard sketch are the exception: they need the budget and vibe gates, but no space map, camera plan or cut plan.
+
+**The order is always: choose the characters, storyboard sketch (optional), build the characters.** Make no character sheet, expression sheet or line-up before the sketch is approved or skipped. A film that already has locked sheets keeps them.
 
 If a gate fails, stop and fix it. Never show a failed shot as a finished draft, and never leave the person to discover the fault. If it still fails after two tries, change the shot to something simpler, or tell the person plainly what is wrong and what a further try costs.
 
@@ -27,11 +29,11 @@ Give a budget in the first reply to a new film request, before story questions g
 
 1. If the length is unknown, don't wait for it. Give a budget for two or three likely lengths, and ask which one fits.
 2. Look up the current prices and the person's credit balance with the video tool. If you can't, say that the figures are estimates.
-3. Show a short table: characters and places, sketches, drafts, full quality, music and sound, redos, 20% reserve, total. Give a low and a high total, and compare it with the balance.
+3. Show a short table: character looks, sketches, characters and places, drafts, full quality, music and sound, redos, 20% reserve, total. Give a low and a high total, and compare it with the balance.
 4. Use the real cost, not the plain price. Drafts, redos and fixes usually bring it to at least double the price of one draft plus one final. As a rough guide from December 2026, on Higgsfield with Kling 4.5 Preview: about 7 to 8 credits for each finished second, so 420 to 480 credits a minute, plus the reserve. Adjust for the chosen tool and model.
 5. Say what would make it cheaper: shorter, fewer characters, fewer places, lower resolution.
 6. Ask for a yes and a spending limit. Give money in the person's currency only if you know what they pay per credit.
-7. After the yes, split the limit over the parts in that table, so that each part has its own allocation and they add up to the limit. Under each part, list the planned work with its estimate: for characters, that is every character sheet, every expression sheet and the height line-up. Save this in `story/`. The spending report is measured against it.
+7. After the yes, split the limit over the parts in that table, so that each part has its own allocation and they add up to the limit. Under each part, list the planned work with its estimate: for character looks, one cheap picture for each main character, and for characters, every character sheet, every expression sheet and the height line-up. Save this in `story/`. The spending report is measured against it.
 
 Update the budget when the script is approved, and again after the pilot act, with real figures. Before each batch, say what it costs, what has been spent and what is left. Never pass the limit without a new yes.
 
@@ -52,15 +54,16 @@ Then show how the film is tracking against its budget. This is an invented examp
 
 | Part of the film | Allocated | Spent | Left | Still needed (estimate) | Planned work |
 |---|---|---|---|---|---|
-| Characters | 90 | 62 | 28 | 20 to 28 | Done: 3 character sheets, height line-up. **To do: 2 expression sheets** |
-| Places | 40 | 36 | 4 | 10 to 14 | Done: 3 of 4 places. **To do: the lighthouse. Short by 6 to 10** |
+| Character looks | 5 | 3 | 2 | 0 | All done: 3 looks chosen |
 | Sketches | 20 | 14 | 6 | 0 | All done |
+| Characters | 85 | 59 | 26 | 20 to 26 | Done: 3 character sheets, height line-up. **To do: 2 expression sheets** |
+| Places | 40 | 36 | 4 | 10 to 14 | Done: 3 of 4 places. **To do: the lighthouse. Short by 6 to 10** |
 | Drafts | 160 | 40 | 120 | 95 to 120 | Done: act 1. **To do: acts 2 and 3** |
 | Full quality | 300 | 95 | 205 | 170 to 205 | Done: act 1. **To do: acts 2 and 3** |
 | Music and sound | 60 | 0 | 60 | 40 to 55 | **To do: score, narrator** |
 | Redos | 80 | 25 | 55 | 35 to 55 | Expected for acts 2 and 3 |
 | Reserve | 150 | 0 | 150 | 0 | Not touched |
-| **Total** | **900** | **272** | **628** | **370 to 477** | **On track, 151 to 258 to spare** |
+| **Total** | **900** | **272** | **628** | **370 to 475** | **On track, 153 to 258 to spare** |
 
 End it with one line that says whether the film is on track, which parts are short, and what you suggest. Here: "On track. Places will be 6 to 10 over, and I suggest taking that from the reserve."
 
@@ -126,7 +129,7 @@ The `scripts/` folder next to this page holds the film tools. They need Python 3
 | The person wants to | Skill |
 |---|---|
 | Start a film, tell the story, get a script or a plan | `plan-film` |
-| Design characters, places or a line-up | `design-cast` |
+| Choose the characters, or build characters, places or a line-up | `design-cast` |
 | Make scenes and acts, or judge a draft | `direct-scenes` |
 | Add music, sound, titles or a trailer, or join the film | `finish-film` |
 | Change something in a film that has a map and a change log | `change-film` |

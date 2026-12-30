@@ -20,7 +20,7 @@ It was made with the plugin "gongatoon". If its skills are available, use `chang
 | `CHANGELOG.md` | Every version, newest first |
 | `final/` | The current film and its two sound layers |
 | `scenes/`, `characters/`, `places/`, `music/` | Approved material only |
-| `story/` | Brief, script, budget, spending reports, status files |
+| `story/` | Brief, chosen character looks, storyboard sketch, script, budget, spending reports, status files |
 | `tools/` | Scripts to join, change and check the film. Each one explains itself with `--help` |
 | `older/` | Replaced files, by version |
 
