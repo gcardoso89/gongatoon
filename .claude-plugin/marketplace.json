@@ -1,8 +1,9 @@
 {
-  "name": "animated-movie-maker",
+  "name": "gongatoon",
   "description": "Skills for making animated short films with AI image and video tools.",
-  "owner": { "name": "Animated Movie Maker contributors" },
+  "owner": { "name": "Gongatoon contributors" },
   "plugins": [
-    { "name": "animated-movie-maker", "source": "./", "category": "creative" }
-  ]
+    { "name": "gongatoon", "source": "./", "category": "creative" }
+  ],
+  "renames": { "animated-movie-maker": "gongatoon" }
 }

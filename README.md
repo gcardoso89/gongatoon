@@ -1,4 +1,4 @@
-# Animated Movie Maker
+# Gongatoon
 
 Skills that help Claude make an animated short film with you, from the first idea to the finished video, and change it later without breaking the rest.
 
@@ -28,16 +28,22 @@ You tell the story and approve each step. Claude works as writer, director and p
 
 ## Install
 
-**Claude on the web or in the desktop app:** open **Customize > Plugins**, select **Add > Add marketplace**, enter `gcardoso89/animated-movie-maker`, and add the plugin.
+**Claude on the web or in the desktop app:** open **Customize > Plugins**, select **Add > Add marketplace**, enter `gcardoso89/gongatoon`, and add the plugin.
 
 **Claude Code:**
 
 ```
-/plugin marketplace add gcardoso89/animated-movie-maker
-/plugin install animated-movie-maker@animated-movie-maker
+/plugin marketplace add gcardoso89/gongatoon
+/plugin install gongatoon@gongatoon
 ```
 
 **From a ZIP:** download this repository as a ZIP, then use **Customize > Plugins > Add > Upload plugin**.
+
+**Formerly Animated Movie Maker.** If you have the old one, remove its marketplace `animated-movie-maker` first, which also uninstalls the plugin. Then add the new marketplace and install again, as above. In Claude Code, remove the old one with:
+
+```
+/plugin marketplace remove animated-movie-maker
+```
 
 Then say, for example: *"I want to make a two-minute animated film about the baker on my street."*
 

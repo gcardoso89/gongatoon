@@ -4,7 +4,7 @@ This folder holds the animated film **"{{TITLE}}"** and works like a repository.
 
 **The usual job is one small change.** Change only what was asked. Everything else in the film is approved and must stay as it is.
 
-It was made with the plugin "animated-movie-maker". If its skills are available, use `change-film`.
+It was made with the plugin "gongatoon". If its skills are available, use `change-film`.
 
 ## Privacy
 

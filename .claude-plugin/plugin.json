@@ -1,9 +1,9 @@
 {
-  "name": "animated-movie-maker",
-  "displayName": "Animated Movie Maker",
-  "version": "1.2.0",
+  "name": "gongatoon",
+  "displayName": "Gongatoon",
+  "version": "2.0.0",
   "description": "Make animated short films with AI: story, movie vibe, characters, scenes, music and the finished film, with a budget first, real-life camera rules and safe changes afterwards.",
-  "author": { "name": "Animated Movie Maker contributors" },
+  "author": { "name": "Gongatoon contributors" },
   "license": "MIT",
   "keywords": ["animation", "film", "video", "storytelling", "ffmpeg", "higgsfield"]
 }
