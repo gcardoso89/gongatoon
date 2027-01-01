@@ -211,6 +211,48 @@ class Tools(unittest.TestCase):
         r = tool('remix_sound.py', out, f + '/music/one.mp3', self.d + '/m.flac', self.d + '/q.mp4', ok=False)
         self.assertIn('same length', r.stderr)
 
+    def test_social_pack(self):
+        d = self.d
+        # left half red, right half blue, and a green title with a see-through edge
+        ff('-f', 'lavfi', '-i', 'color=red:s=1920x2160,format=rgb24', '-f', 'lavfi', '-i', 'color=blue:s=1920x2160,format=rgb24',
+           '-filter_complex', 'hstack', '-frames:v', 1, d + '/wide.png')
+        ff('-f', 'lavfi', '-i', 'color=lime:s=400x100,format=rgba,pad=600:100:100:0:color=black@0', '-frames:v', 1, d + '/title.png')
+
+        def pixel(path, x, y):
+            return tuple(sp.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', path, '-vf', f'format=rgb24,crop=1:1:{x}:{y}',
+                                 '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout)
+
+        r = tool('social_pack.py', d + '/wide.png', d + '/s', '--for', 'youtube', 'linkedin', 'instagram-story',
+                 '--size', 'banner=2560x1440', '--focus', 1, 0.5, '--title', d + '/title.png').stdout
+        for name, size in (('youtube', (3840, 2160)), ('linkedin', (1200, 627)), ('instagram-story', (1080, 1920)), ('banner', (2560, 1440))):
+            v = video(f'{d}/s/{name}.png')
+            self.assertEqual((v['width'], v['height'], v['codec']), (*size, 'png'))
+        self.assertEqual(r.count('was cut away'), 1)
+        self.assertEqual(pixel(d + '/s/youtube.png', 5, 5), (255, 0, 0))
+        self.assertEqual(pixel(d + '/s/instagram-story.png', 5, 5), (0, 0, 255))      # the focus is on the right
+        self.assertEqual(pixel(d + '/s/instagram-story.png', 540, 1500), (0, 255, 0))  # the title is above the buttons
+        self.assertEqual(pixel(d + '/s/instagram-story.png', 540, 1560), (0, 0, 255))
+        self.assertEqual(pixel(d + '/s/instagram-story.png', 250, 1500), (0, 0, 255))  # its edge is see-through
+        self.assertIn('exists already', tool('social_pack.py', d + '/wide.png', d + '/s', '--for', 'x', 'youtube', ok=False).stderr)
+        self.assertFalse(os.path.exists(d + '/s/x.png'))
+        self.assertIn('see-through', tool('social_pack.py', d + '/wide.png', d + '/s', '--for', 'x', '--title', d + '/wide.png', ok=False).stderr)
+        # a frame of a film: right moment, right colours, never enlarged
+        ff('-f', 'lavfi', '-i', 'color=black:s=1280x720:r=24:d=1', '-f', 'lavfi', '-i', 'color=0xC83214:s=1280x720:r=24:d=1',
+           '-filter_complex', 'concat,scale=out_color_matrix=bt709,format=yuv420p', d + '/film.mp4')
+        self.assertIn('--at', tool('social_pack.py', d + '/film.mp4', d + '/f', '--for', 'x', ok=False).stderr)
+        self.assertIn('inside', tool('social_pack.py', d + '/film.mp4', d + '/f', '--for', 'x', '--at', 9, ok=False).stderr)
+        r = tool('social_pack.py', d + '/film.mp4', d + '/f', '--for', 'x', '--at', 1.5).stdout
+        self.assertIn('not enlarged', r)
+        self.assertEqual(video(d + '/f/x.png')['width'], 1280)
+        for got, meant in zip(pixel(d + '/f/x.png', 640, 360), (0xC8, 0x32, 0x14)):
+            self.assertAlmostEqual(got, meant, delta=4)
+
+    def test_social_pack_page_matches_tool(self):
+        page = read(os.path.join(SCRIPTS, '..', '..', 'finish-film', 'references', 'social-pack.md'))
+        listed = re.findall(r'^([a-z-]+) +(\d+ x \d+) ', tool('social_pack.py', '--list').stdout, re.M)
+        self.assertEqual(re.findall(r'^\| `([a-z-]+)` \|.*\| (\d+ x \d+) \|$', page, re.M), listed)
+        self.assertGreater(len(listed), 10)
+
     def test_new_film_has_vibe_card(self):
         f = os.path.join(self.d, 'vibe')
         tool('new_film.py', f, 'The Paper Boat')

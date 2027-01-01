@@ -52,7 +52,7 @@ If local access isn't possible, for example on a phone, save online, say so, and
 | 4. Build the characters and places | Locked sheets, expression sheets, line-up, places | `design-cast`, part 2 |
 | 5. Script | Scenes in order | this one |
 | 6. Plan, budget and pilot | Model choice, real budget, one finished act | this one, then `direct-scenes` and `finish-film` |
-| 7. Production | Each act as a draft, then in full quality, then the joined film | `direct-scenes`, `finish-film` |
+| 7. Production | Each act as a draft, then in full quality, then the joined film. At the end, a social media pack if they want one (optional) | `direct-scenes`, `finish-film` |
 
 Stop for approval after each phase.
 

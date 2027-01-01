@@ -1,6 +1,6 @@
 # The film tools
 
-Python 3.9 or newer and `ffmpeg` with `ffprobe` 5.1 or newer. Nothing else. Run them from the film folder, as `python3 tools/<name>.py`. Every tool explains itself with `--help`. None of them writes over a film.
+Python 3.9 or newer and `ffmpeg` with `ffprobe` 5.1 or newer. Nothing else. Run them from the film folder, as `python3 tools/<name>.py`. Every tool explains itself with `--help`. None of them writes over a film or a picture.
 
 | To do this | Run |
 |---|---|
@@ -10,6 +10,7 @@ Python 3.9 or newer and `ffmpeg` with `ffprobe` 5.1 or newer. Nothing else. Run 
 | Swap one shot | `patch_film.py FILM NEW_CLIP START_FRAME FRAMES NEW_FILM --from SECOND` |
 | See what differs between two versions | `check_change.py NEW_FILM OLD_FILM` |
 | Mix the sound again | `remix_sound.py FILM MUSIC NATURAL_SOUNDS NEW_FILM` |
+| Cut a picture to social media sizes | `social_pack.py PICTURE social --for youtube x` (`--list` shows all) |
 | See both sides of every cut | `cut_sheet.py FILM OUT_FOLDER --map .` |
 
 `<film-rules>` is the folder of this skill.

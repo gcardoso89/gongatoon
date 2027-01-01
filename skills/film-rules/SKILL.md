@@ -131,5 +131,5 @@ The `scripts/` folder next to this page holds the film tools. They need Python 3
 | Start a film, tell the story, get a script or a plan | `plan-film` |
 | Choose the characters, or build characters, places or a line-up | `design-cast` |
 | Make scenes and acts, or judge a draft | `direct-scenes` |
-| Add music, sound, titles or a trailer, or join the film | `finish-film` |
+| Add music, sound, titles or a trailer, join the film, or make a thumbnail or social media pack | `finish-film` |
 | Change something in a film that has a map and a change log | `change-film` |

@@ -20,7 +20,7 @@ If there is no map, offer to make the map, the log and `AGENTS.md` first. A shot
 4. **Show it, wait for a yes, then make the full quality** from the same draft.
 5. **Put it in** with `patch_film.py`, at the same start frame and with the same length, in every version of the film. Do the same in the file of its act, so that a later join keeps the change. The rest of the film and its sound stay as they are.
 6. **Compare the new film with the old one** with `check_change.py`. Only the changed shot may differ, plus a short stretch around it if it had to be encoded again. Check the total number of frames, and look at frames before, inside and after.
-7. **Sync the folder.** Move the old clip to `older/<version>/`, edit the row in `film-map.csv`, set the new version in `film.json`, run `make_map.py`, and write the log entry. Then report: what changed, where in the film, and the credits spent.
+7. **Sync the folder.** Move the old clip to `older/<version>/`, edit the row in `film-map.csv`, set the new version in `film.json`, run `make_map.py`, and write the log entry. Then report: what changed, where in the film, and the credits spent. If `social/` holds a picture of something that changed, say so and offer to make it again.
 
 A shot that gets longer or shorter moves everything after it, music included. First try to take the time from a neighbouring shot. If that isn't possible, say that it is a new cut, and give its cost and risk first.
 

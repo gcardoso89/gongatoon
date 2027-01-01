@@ -1,6 +1,6 @@
 ---
 name: finish-film
-description: Finish an AI-made animated film with original music, sound mix, titles, logo, trailer and thumbnail, and join the acts into one film. Use when scoring, mixing, titling, joining, exporting or delivering an animated film, or when making its trailer or thumbnail.
+description: Finish an AI-made animated film with original music, sound mix, titles, logo, trailer and an optional social media pack, and join the acts into one film. Use when scoring, mixing, titling, joining, exporting or delivering an animated film, or when making its trailer, its YouTube thumbnail or pictures for social media.
 license: MIT
 ---
 
@@ -18,12 +18,11 @@ license: MIT
 - Keep music, natural sound and narration as separate files to the end.
 - Sound generated with video can contain hiss, metallic treble, voices or its own quiet music. Test it in the pilot. If it is harsh, choose recorded or library sounds early. Late filtering and effects synthesised from nothing rarely save it.
 
-## Titles, logo, trailer and thumbnail
+## Titles, logo and trailer
 
 - Design the logo as a picture first: several directions, then variations of the favourite, tied to the story's symbols. Animate only the chosen one. Letters animated with code tend to look stiff next to a designed logo.
 - Make one animation without a tagline, so film, sequel and trailer can share it. Reuse its lettering for "the end", "coming soon" and thumbnails.
 - For a trailer, get the script and narrator lines approved before making pictures. Confirm who speaks. Take its drama from a character's personality, and let it recover with a joke.
-- Thumbnail: 1920 x 1080, a few large faces, short title, readable on a phone.
 
 ## Joining and delivery
 
@@ -34,3 +33,7 @@ license: MIT
 - Deliver one version of the film alone and one with extras. Keep file names stable, so links still work.
 - Finish by updating the folder: map, log, `AGENTS.md` and version, as in the film folder page of `film-rules`.
 - If the film is a surprise, remind the person to upload it as private or unlisted.
+
+## Social media pack (optional)
+
+The last sub-step of the full-quality production. When the person has approved the joined film in full quality, offer it once: a YouTube thumbnail and PNG pictures in the sizes of other platforms. **Ask which platforms they want**, make only those, and skip the step if they say no. Give the cost first. Read [the social media pack](references/social-pack.md) before you offer or make one, also when they ask only for a thumbnail.
