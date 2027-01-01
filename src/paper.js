@@ -1,5 +1,5 @@
 // 324 sheets of paper become a film, as the page scrolls or, on phones and tablets, with a Next button:
-// a flock, a script, a storyboard, a character chosen and built up, its places, a film strip, one big picture,
+// a flock, a script, a character chosen, a storyboard, the character built up, its places, a film strip, one big picture,
 // and a film with one shot swapped.
 (() => {
   let canvas = document.getElementById('paper'), pen = null; const reel = document.getElementById('reel');
@@ -63,10 +63,6 @@
       const k = i / N, a = k * TAU * 5.5 + t * 0.09, rad = 0.95 + k * 1.15;
       return [Math.cos(a) * rad, (k - 0.5) * 4.6 + Math.sin(t * 0.6 + i) * 0.03, Math.sin(a) * rad, 0.62, euler(-0.12, Math.PI / 2 - a, (R[i][0] - 0.5) * 0.2), i % 16, 0, 0, 0.35];
     },
-    (i, t) => { // the storyboard: a wall of small pads
-      const c = i % 5, r = Math.floor(i / 5) % 6, d = Math.floor(i / 30), s = 1.04;
-      return [(c - 2) * 1.17, (2.5 - r) * 0.72, -d * 0.012, s, euler(0, 0, (R[i % 30][0] - 0.5) * 0.09 + (R[i][1] - 0.5) * 0.02), pics(c, r), 1, 0, 0.05 + 0.05 * Math.sin(t + c + r)];
-    },
     (i, t, u) => { // choosing: three versions of one character, and a yes for one of them
       const k = u % 11, pick = smooth(clamp((k - 2.6) / 0.9)) * (1 - smooth(clamp((k - 9.8) / 0.9)));
       if (i < 234) {
@@ -76,6 +72,10 @@
       }
       if (i < 259) { const pop = smooth(clamp((k - 3.4) / 0.6)) * pick; return card(i - 234, 5, 5, PIC.yes, 0.001 + 1.3 * pop, 0.95, -1.42, 1.5, (1 - pop) * 2.4 + Math.sin(t) * 0.08); }
       return loose(i, t);
+    },
+    (i, t) => { // the storyboard: a wall of small pads
+      const c = i % 5, r = Math.floor(i / 5) % 6, d = Math.floor(i / 30), s = 1.04;
+      return [(c - 2) * 1.17, (2.5 - r) * 0.72, -d * 0.012, s, euler(0, 0, (R[i % 30][0] - 0.5) * 0.09 + (R[i][1] - 0.5) * 0.02), pics(c, r), 1, 0, 0.05 + 0.05 * Math.sin(t + c + r)];
     },
     (i, t, u) => { // building up: the character sheet, piece by piece: front and back, close-up, expressions
       const k = u % 14; let n, j, c, r, wide, x, y, part;
