@@ -336,7 +336,7 @@
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 48, N);
   }
 
-  let raf = 0, last = 0, time = 3, pos = null, seen = true;
+  let raf = 0, last = 0, time = 3, pos = null, seen = true, told = 0;
   function tick(now) {
     raf = 0; if (!ready) return;
     const dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
@@ -349,6 +349,7 @@
     }
     else { pos += (goal - pos) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - pos) < 0.0005) pos = goal; time += dt; }
     frame(pos, time);
+    if (Math.round(pos) !== told) document.dispatchEvent(new CustomEvent('step', { detail: told = Math.round(pos) }));
     if (seen && !document.hidden && !quiet) wake();
   }
   function wake() { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(tick); }
