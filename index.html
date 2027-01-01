@@ -111,13 +111,14 @@
 <section class="films" id="films">
   <div class="wrap">
     <h2>Real films, made this way</h2>
-    <p class="lead">Short clips from two films and a trailer. Pick one to play it with sound.</p>
+    <p class="lead">Four films and two trailers. Pick a picture to see it on the big screen: it plays a clip with sound, or takes you to the film on YouTube.</p>
 
     <div class="cinema">
       <div class="stage" id="stage">
         <video id="screen" muted loop playsinline preload="none" poster="assets/clips/eve-title.jpg" aria-label="Film clip"></video>
         <canvas id="frames" aria-hidden="true" hidden></canvas>
         <canvas id="flip" aria-hidden="true" hidden></canvas>
+        <a class="play" id="play" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z"/></svg>Watch on YouTube</a>
         <div class="controls"><button id="sound" type="button" aria-label="Turn on sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15 9a4.2 4.2 0 0 1 0 6M17.4 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><button id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8.5 6v12M15.5 6v12"/><path class="off" d="M8.5 5.5v13l10-6.5z"/></svg></button></div>
       </div>
 
@@ -132,6 +133,45 @@
             <button type="button" data-clip="assets/clips/eve-pot.mp4"><img src="assets/clips/eve-pot.jpg" width="1280" height="720" alt="Flames burst from a cooking pot in the middle of a party"></button>
             <button type="button" data-clip="assets/clips/eve-samurai.mp4"><img src="assets/clips/eve-samurai.jpg" width="1280" height="720" alt="A man in a Santa hat fights like a samurai with two spatulas"></button>
             <button type="button" data-clip="assets/clips/eve-cat.mp4"><img src="assets/clips/eve-cat.jpg" width="1280" height="720" alt="A calico cat reaches a paw towards a jug on the edge of a shelf"></button>
+          </div>
+        </article>
+
+        <article class="film" data-film>
+          <h3>Eau de Jojo</h3>
+          <p class="facts">1 min 21 s, no dialogue</p>
+          <p>Jojo wears perfume for the first time and walks to school as the best-smelling koala in the world. The classmates don't agree. Made with the plugin, from a true story.</p>
+          <p><a class="watch" href="https://youtu.be/TxoqDLRwMTo" target="_blank" rel="noopener">Watch the whole film on YouTube</a></p>
+          <div class="thumbs">
+            <button type="button" data-watch="https://youtu.be/TxoqDLRwMTo"><img src="assets/clips/jojo-1.jpg" width="1280" height="720" alt="Jojo the koala smiles in a golden cloud of perfume while a pig and a fox hold their noses"></button>
+            <button type="button" data-watch="https://youtu.be/TxoqDLRwMTo"><img src="assets/clips/jojo-2.jpg" width="1280" height="720" alt="Jojo looks up with big, worried eyes"></button>
+            <button type="button" data-watch="https://youtu.be/TxoqDLRwMTo"><img src="assets/clips/jojo-3.jpg" width="1280" height="720" alt="Jojo sits proudly in class as the perfume drifts towards the other animals"></button>
+            <button type="button" data-watch="https://youtu.be/TxoqDLRwMTo"><img src="assets/clips/jojo-4.jpg" width="1280" height="720" alt="Jojo laughs, with a golden swirl of perfume all around"></button>
+          </div>
+        </article>
+
+        <article class="film" data-film>
+          <h3>CREC! - Alone in the Outback</h3>
+          <p class="facts">2 min 42 s</p>
+          <p>A comedy horror, from a true story. Four friends stay in an old cottage in the Australian Outback. Three go shopping, one stays for a quiet bath, and then the house starts to creak.</p>
+          <p><a class="watch" href="https://youtu.be/5VpokU7uKm0" target="_blank" rel="noopener">Watch the whole film on YouTube</a></p>
+          <div class="thumbs">
+            <button type="button" data-watch="https://youtu.be/5VpokU7uKm0"><img src="assets/clips/crec-1.jpg" width="1280" height="720" alt="A frightened man in a towel, with the shadow of a stranger in a hat on the wall behind"></button>
+            <button type="button" data-watch="https://youtu.be/5VpokU7uKm0"><img src="assets/clips/crec-2.jpg" width="1280" height="720" alt="Friends raise their glasses around a candlelit table"></button>
+            <button type="button" data-watch="https://youtu.be/5VpokU7uKm0"><img src="assets/clips/crec-3.jpg" width="1280" height="720" alt="A man with foam on his moustache stares ahead, wide-eyed"></button>
+            <button type="button" data-watch="https://youtu.be/5VpokU7uKm0"><img src="assets/clips/crec-4.jpg" width="1280" height="720" alt="The man peeks past a curtain with tears in his eyes"></button>
+          </div>
+        </article>
+
+        <article class="film" data-film>
+          <h3>Ricky – A Life in Lisbon</h3>
+          <p class="facts">1 min 16 s, trailer</p>
+          <p>A dog with a moustache, a stack of books and a yellow tram. The film is coming in 2027.</p>
+          <p><a class="watch" href="https://youtu.be/FFh4RJcaPxg" target="_blank" rel="noopener">Watch the trailer on YouTube</a></p>
+          <div class="thumbs">
+            <button type="button" data-watch="https://youtu.be/FFh4RJcaPxg"><img src="assets/clips/ricky-1.jpg" width="1280" height="720" alt="Ricky the dog leans out of a yellow tram, high above the river in Lisbon"></button>
+            <button type="button" data-watch="https://youtu.be/FFh4RJcaPxg"><img src="assets/clips/ricky-2.jpg" width="1280" height="720" alt="Ricky is handed a croissant in bed"></button>
+            <button type="button" data-watch="https://youtu.be/FFh4RJcaPxg"><img src="assets/clips/ricky-3.jpg" width="1280" height="720" alt="Ricky steps onto a yellow tram, a green book under one arm"></button>
+            <button type="button" data-watch="https://youtu.be/FFh4RJcaPxg"><img src="assets/clips/ricky-4.jpg" width="1280" height="720" alt="The film title in a dark library, with the words Coming in 2027"></button>
           </div>
         </article>
 

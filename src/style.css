@@ -78,6 +78,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .controls svg{position:relative;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .controls #sound path:first-child,.controls #pause .off{fill:currentColor}
 .controls [data-on=true] .off,.controls button:not([data-on=true]) .on{display:none}
+.play{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 24px 0 18px;border-radius:26px;background:rgba(9,42,81,.86);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.play[hidden]{display:none}
+.play:hover,.play:focus-visible{background:var(--night)}
+.play svg{width:24px;height:24px;fill:currentColor}
 .programme{display:grid;gap:52px}
 .film p{margin-top:12px}
 .film .facts{margin-top:4px;color:var(--gold);font-weight:600}
@@ -135,6 +139,7 @@ footer p+p{margin-top:8px}
   .tour .scene .copy,.tour .scene.hero .copy{width:100%;padding:290px 0 100px}
   .cinema,.split,.ways,.needs{grid-template-columns:minmax(0,1fr)}
   .stage{top:0;z-index:2;margin:0 calc(var(--pad)*-1);border-radius:0}
+  .play{right:8px;bottom:8px;min-height:44px;padding:0 14px 0 10px;gap:4px;font-size:.88rem}
   .release{grid-template-columns:auto 1fr}
   .release ul{grid-column:1/-1;margin-top:8px}
   th,td{padding:9px 7px;font-size:.95rem}

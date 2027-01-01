@@ -2,9 +2,9 @@
 (() => {
   const stage = document.getElementById('stage'), pause = document.getElementById('pause'), canvas = document.getElementById('flip');
   const video = document.getElementById('screen'), still = document.getElementById('frames');
-  const buttons = [...document.querySelectorAll('[data-clip]')];
+  const buttons = [...document.querySelectorAll('[data-clip],[data-watch]')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const sound = document.getElementById('sound');
+  const sound = document.getElementById('sound'), play = document.getElementById('play');
   let loud = false, hushed = false; // browsers only allow sound after a tap; hushed: the reader chose Mute
   let paused = calm.matches, visible = false, raf = 0, current = null;
 
@@ -51,6 +51,7 @@
   }
   const roll = () => { if (reel.on && !reel.raf) { reel.last = performance.now(); reel.raf = requestAnimationFrame(drawReel); } };
   function fallback() {
+    if (current.dataset.watch) return;
     const clip = current.dataset.clip, info = (window.FRAMES || window.BACKUP || {})[clip];
     sound.hidden = true;
     if (!info || reel.on) { if (!info) pause.hidden = true; return; }
@@ -70,7 +71,7 @@
     icon(pause, !paused, paused ? 'Play' : 'Pause');
     video.muted = !loud; icon(sound, loud, loud ? 'Mute' : 'Turn on sound');
     if (reel.on) roll();
-    else if (!current || window.FRAMES) return;
+    else if (!current || current.dataset.watch || window.FRAMES) return;
     else if (paused || !visible) video.pause();
     else video.play().catch(e => { // the browser wants a tap first, for example in low power mode
       if (e.name !== 'NotAllowedError') return;
@@ -85,7 +86,10 @@
     const img = button.querySelector('img');
     buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
     video.poster = img.src; video.setAttribute('aria-label', img.alt);
-    if (window.FRAMES) fallback(); else video.src = button.dataset.clip;
+    play.hidden = !button.dataset.watch;
+    if (button.dataset.watch) { // a film on YouTube: its picture, and a link
+      play.href = button.dataset.watch; pause.hidden = sound.hidden = true; video.removeAttribute('src'); video.load();
+    } else if (window.FRAMES) fallback(); else video.src = button.dataset.clip;
     sync();
   }
 
