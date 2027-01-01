@@ -270,7 +270,7 @@
     scenes.forEach((s, i) => s.classList.toggle('on', i === step));
     $('back').hidden = !step; $('motion').hidden = !quiet; $('tourbar').classList.toggle('first', !step);
     $('count').textContent = step ? `${step} of ${scenes.length - 1}` : '';
-    $('next').textContent = !step ? 'Start' : step < scenes.length - 1 ? 'Next' : 'See the films';
+    $('next').textContent = !step ? `See how it works in ${scenes.length - 1} steps` : step < scenes.length - 1 ? 'Next' : 'See the films';
     if (pos !== null && pos !== step) move = { from: pos, to: step, t: 0, length: 1.5 + 0.12 * Math.abs(step - pos) };
     wake();
   }
